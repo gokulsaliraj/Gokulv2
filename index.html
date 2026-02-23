@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gokul Sali Rajan | Freelance Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        /* ── RESET & BASE ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #f8f7f4; --text: #1a1a18; --muted: #888882;
+            --line: #e2e0da; --whatsapp: #25D366; --pad: clamp(24px, 6vw, 80px);
+        }
+        body { font-family: 'Geist', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Instrument Serif', serif; font-weight: 400; }
+
+        /* ── LAYOUT ELEMENTS ── */
+        .v-line { position: fixed; top: 0; bottom: 0; width: 1px; background: var(--line); z-index: 0; opacity: 0.5; pointer-events: none; }
+        .vl-1 { left: 33.33%; } .vl-2 { left: 66.66%; }
+
+        section { position: relative; z-index: 1; padding: clamp(60px, 10vw, 120px) var(--pad); border-bottom: 1px solid var(--line); }
+
+        /* ── HERO ── */
+        #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding-top: 0; }
+        nav { display: flex; justify-content: space-between; padding: 32px 0; border-bottom: 1px solid var(--line); }
+        .status-dot { width: 6px; height: 6px; background: #4caf50; border-radius: 50%; display: inline-block; margin-right: 8px; animation: blink 2s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        h1 { font-size: clamp(50px, 8vw, 108px); line-height: 1; margin: 40px 0; }
+        h1 em { font-style: italic; color: var(--muted); }
+        .hero-desc { max-width: 450px; font-size: 16px; color: var(--muted); margin-bottom: 40px; }
+
+        /* ── BUTTONS ── */
+        .btn-main {
+            display: inline-flex; align-items: center; gap: 10px; background: var(--text); color: var(--bg);
+            padding: 14px 28px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: 0.3s; cursor: pointer; border: none;
+        }
+        .btn-main:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; }
+        .btn-link { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); font-size: 14px; transition: 0.3s; }
+        .btn-link:hover { color: var(--text); border-color: var(--text); }
+
+        /* ── FORM ── */
+        .contact-card { background: #111; color: white; padding: 40px; border-radius: 4px; }
+        input, select, textarea {
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0; color: white; font-family: 'Geist'; margin-bottom: 20px; outline: none; transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-bottom-color: var(--whatsapp); }
+        select option { background: #111; color: white; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr !important; }
+            .v-line { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="v-line vl-1"></div>
+<div class="v-line vl-2"></div>
+
+<section id="hero">
+    <nav>
+        <span style="font-weight: 600; text-transform: uppercase; font-size: 12px;">Gokul Sali Rajan</span>
+        <span style="font-size: 12px; color: var(--muted);"><span class="status-dot"></span>Available for projects</span>
+    </nav>
+
+    <div>
+        <p style="text-transform: uppercase; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 20px;">Freelance Web Developer • Kerala</p>
+        <h1>Building <em>fast</em>,<br>beautiful websites<br>that grow.</h1>
+        <p class="hero-desc">Expert WordPress development & modern Next.js solutions. Based in Pala, delivering global quality at Kerala rates.</p>
+        <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+            <button onclick="quickWhatsApp('Free Consultation')" class="btn-main btn-whatsapp">Free Consultation →</button>
+            <a href="#contact" class="btn-link">Contact Details</a>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 40px; border-top: 1px solid var(--line);">
+        <div style="display: flex; gap: 30px;">
+            <div><p style="font-family: 'Instrument Serif'; font-size: 24px;">300+</p><p style="font-size: 10px; text-transform: uppercase; color: var(--muted);">Mindset</p></div>
+            <div><p style="font-family: 'Instrument Serif'; font-size: 24px;">50K+</p><p style="font-size: 10px; text-transform: uppercase; color: var(--muted);">AR Impressions</p></div>
+        </div>
+        <p style="font-size: 12px; color: var(--muted);">Pala, Kottayam • Remote Worldwide</p>
+    </div>
+</section>
+
+<section id="contact" style="background: #f2f1ed;">
+    <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px;">
+        
+        <div>
+            <p style="text-transform: uppercase; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 20px;">Get in touch</p>
+            <h2 style="font-size: 48px; margin-bottom: 30px;">Ready to start your <em>next project?</em></h2>
+            <p style="margin-bottom: 40px; color: var(--muted);">Fill out the form to send a direct message to my WhatsApp. I typically respond within 2-4 hours.</p>
+            
+            <div style="margin-bottom: 30px;">
+                <p style="font-size: 12px; text-transform: uppercase; color: var(--muted);">Email</p>
+                <a href="mailto:gokulsaliraj@gmail.com" style="text-decoration: none; color: var(--text); font-size: 20px;">gokulsaliraj@gmail.com</a>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <p style="font-size: 12px; text-transform: uppercase; color: var(--muted);">Location</p>
+                <p style="font-size: 20px;">Chakkampuzha PO, Pala, Kerala</p>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <h3 style="font-size: 24px; margin-bottom: 30px; font-family: 'Geist'; font-weight: 500;">Send WhatsApp Message</h3>
+            <form id="waForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <select id="service">
+                    <option value="Custom WordPress">Custom WordPress Site</option>
+                    <option value="Next.js App">Headless Next.js App</option>
+                    <option value="AR Filter">AR Filter (Snapchat/YT)</option>
+                    <option value="SEO/Speed">SEO & Speed Optimization</option>
+                </select>
+                <textarea id="msg" placeholder="Tell me about your project (Budget, Timeline, etc.)" rows="4" required></textarea>
+                
+                <button type="button" onclick="sendToWhatsApp()" class="btn-main btn-whatsapp" style="width: 100%; justify-content: center; font-size: 16px;">
+                    Send to WhatsApp →
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer style="padding: 40px var(--pad); text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line);">
+    © 2026 Gokul Sali Rajan • Pala, Kerala • Built with Next.js + GSAP
+</footer>
+
+<script>
+    const MY_PHONE = "918281642394";
+
+    // 1. Logic for the dedicated Contact Form
+    function sendToWhatsApp() {
+        const name = document.getElementById('name').value;
+        const service = document.getElementById('service').value;
+        const msg = document.getElementById('msg').value;
+
+        if(!name || !msg) {
+            alert("Please fill in your name and message.");
+            return;
+        }
+
+        const encodedText = encodeURIComponent(
+            `*NEW PROJECT INQUIRY*\n` +
+            `--------------------------\n` +
+            `*From:* ${name}\n` +
+            `*Service:* ${service}\n` +
+            `*Message:* ${msg}`
+        );
+
+        window.open(`https://wa.me/${MY_PHONE}?text=${encodedText}`, '_blank');
+    }
+
+    // 2. Logic for General/Quick Buttons (Hero, Navbar, etc.)
+    function quickWhatsApp(subject) {
+        const text = encodeURIComponent(
+            `Hi Gokul! I'm interested in a *${subject}*.\n\nI saw your portfolio and would like to discuss a potential project.`
+        );
+        window.open(`https://wa.me/${MY_PHONE}?text=${text}`, '_blank');
+    }
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from("#hero h1", { opacity: 0, y: 50, duration: 1, ease: "power4.out" });
+    gsap.from(".contact-card", { 
+        scrollTrigger: "#contact",
+        opacity: 0, 
+        x: 50, 
+        duration: 1 
+    });
+</script>
+
+</body>
+</html>
